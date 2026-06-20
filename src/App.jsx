@@ -1,13 +1,13 @@
-import { PostProvider, usePosts } from './context/PostContext'
-import Loading from './components/Loading'
-import PostList from './components/PostList'
-import Pagination from './components/Pagination'
+import { PostProvider, usePosts } from "./context/PostContext";
+import Loading from "./components/Loading";
+import PostList from "./components/PostList";
+import Pagination from "./components/Pagination";
 
-function AppContent() {
-  const { loading, currentPosts } = usePosts()
+const AppContent = () => {
+  const { loading, currentPosts } = usePosts();
 
   if (loading) {
-    return <Loading />
+    return <Loading />;
   }
 
   return (
@@ -23,15 +23,15 @@ function AppContent() {
         </>
       )}
     </div>
-  )
-}
+  );
+};
 
-function App() {
+const App = () => {
   return (
     <PostProvider>
       <AppContent />
     </PostProvider>
-  )
-}
+  );
+};
 
-export default App
+export default App;

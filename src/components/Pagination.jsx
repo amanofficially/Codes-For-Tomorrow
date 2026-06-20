@@ -1,9 +1,12 @@
-import { usePosts } from '../context/PostContext'
+import { usePosts } from "../context/PostContext";
 
-function Pagination() {
-  const { currentPage, totalPages, goToPage } = usePosts()
+const Pagination = () => {
+  const { currentPage, totalPages, goToPage } = usePosts();
 
-  const pageNumbers = Array.from({ length: totalPages }, (_, index) => index + 1)
+  const pageNumbers = Array.from(
+    { length: totalPages },
+    (_, index) => index + 1,
+  );
 
   return (
     <div className="pagination">
@@ -19,7 +22,7 @@ function Pagination() {
       {pageNumbers.map((pageNumber) => (
         <button
           key={pageNumber}
-          className={`page-button ${pageNumber === currentPage ? 'active' : ''}`}
+          className={`page-button ${pageNumber === currentPage ? "active" : ""}`}
           onClick={() => goToPage(pageNumber)}
         >
           {pageNumber}
@@ -35,7 +38,7 @@ function Pagination() {
         &raquo;
       </button>
     </div>
-  )
-}
+  );
+};
 
-export default Pagination
+export default Pagination;

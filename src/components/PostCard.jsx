@@ -1,6 +1,6 @@
 import { usePosts } from "../context/PostContext";
 
-function PostCard({ post }) {
+const PostCard = ({ post }) => {
   const { removePost } = usePosts();
 
   return (
@@ -17,6 +17,6 @@ function PostCard({ post }) {
       <p className="post-body">{post.body}</p>
     </div>
   );
-}
+};
 
 export default PostCard;
